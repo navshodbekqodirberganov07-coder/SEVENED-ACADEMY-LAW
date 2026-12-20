@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sevened.vercel.app/sitemap.xml
