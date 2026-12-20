@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#071321"/>
+<g transform="translate(46 16) scale(2.625)">
+<defs>
+<linearGradient id="sevenedGold" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#effaff"></stop>
+<stop offset="22%" stop-color="#8ed8ff"></stop>
+<stop offset="52%" stop-color="#2588de"></stop>
+<stop offset="78%" stop-color="#0d4e9e"></stop>
+<stop offset="100%" stop-color="#dceeff"></stop>
+</linearGradient>
+<linearGradient id="monogramLight" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#ffffff"></stop>
+<stop offset="42%" stop-color="#edf7ff"></stop>
+<stop offset="100%" stop-color="#8caac8"></stop>
+</linearGradient>
+</defs>
+<!-- GEOMETRIK HEXAGON -->
+<path d="M90 7 L151 40 L151 111 L90 145 L29 111 L29 40 Z" fill="none" stroke="url(#sevenedGold)" stroke-linejoin="round" stroke-width="5"></path>
+<!-- KO‘K METALL 3D QATLAM -->
+<path d="M116 42 H70 L61 51 V61 L111 82 L119 91 L110 101 H63" fill="none" stroke="#052b59" stroke-linecap="square" stroke-linejoin="bevel" stroke-width="22" transform="translate(2 5)"></path>
+<!-- GEOMETRIK S MONOGRAM -->
+<path d="M116 42 H70 L61 51 V61 L111 82 L119 91 L110 101 H63" fill="none" stroke="url(#monogramLight)" stroke-linecap="square" stroke-linejoin="bevel" stroke-width="13"></path>
+<path d="M69 57 L111 75 L119 83" fill="none" stroke="url(#sevenedGold)" stroke-linecap="square" stroke-linejoin="bevel" stroke-width="8"></path>
+<path d="M63 101 H110 L119 92" fill="none" stroke="url(#sevenedGold)" stroke-linecap="square" stroke-linejoin="bevel" stroke-width="8"></path>
+<!-- UCHTA AKADEMIK USTUN -->
+<path d="M62 111 H118" stroke="url(#sevenedGold)" stroke-width="5"></path>
+<path d="M72 114 V137 M90 114 V140 M108 114 V137" stroke="url(#sevenedGold)" stroke-linecap="square" stroke-width="7"></path>
+</g></svg>

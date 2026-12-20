@@ -1,1304 +1,955 @@
 <!DOCTYPE html>
+
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071321">
-  <title>SEVENED ACADEMY LAW</title>
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="theme-color" content="#071321" />
+<meta name="application-name" content="SEVENED ACADEMY LAW" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://sevened.vercel.app/" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<title>SEVENED ACADEMY LAW — Huquq va ta’lim platformasi</title>
+<meta name="description" content="SEVENED ACADEMY LAW — huquq, ta’lim va shaxsiy rivojlanish uchun zamonaviy o‘quv platformasi. Vazifalar, qo‘llanmalar, natijalar va huquqiy yangiliklar." />
+<meta property="og:site_name" content="SEVENED ACADEMY LAW" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sevened.vercel.app/" />
+<meta property="og:title" content="SEVENED ACADEMY LAW — Huquq va ta’lim platformasi" />
+<meta property="og:description" content="Huquq, ta’lim va shaxsiy rivojlanish uchun zamonaviy o‘quv platformasi." />
+<meta property="og:image" content="https://sevened.vercel.app/favicon.png" />
+<meta property="og:image:alt" content="SEVENED ACADEMY LAW logotipi" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="SEVENED ACADEMY LAW" />
+<meta name="twitter:description" content="Huquq, ta’lim va shaxsiy rivojlanish uchun zamonaviy o‘quv platformasi." />
+<meta name="twitter:image" content="https://sevened.vercel.app/favicon.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sevened.vercel.app/#organization",
+      "name": "SEVENED ACADEMY LAW",
+      "alternateName": "SEVENED",
+      "url": "https://sevened.vercel.app/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sevened.vercel.app/favicon.png",
+        "contentUrl": "https://sevened.vercel.app/favicon.png",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sevened.vercel.app/#website",
+      "name": "SEVENED ACADEMY LAW",
+      "alternateName": "SEVENED",
+      "url": "https://sevened.vercel.app/",
+      "description": "Huquq, ta’lim va shaxsiy rivojlanish uchun zamonaviy o‘quv platformasi.",
+      "publisher": {
+        "@id": "https://sevened.vercel.app/#organization"
+      }
+    }
+  ]
+}
+</script>
+<link href="style.css" rel="stylesheet"/>
 </head>
 <body>
-
-  <!-- LOGIN VA RO‘YXATDAN O‘TISH -->
-  <div id="authScreen" class="auth-screen">
-    <div class="auth-card">
-      <div class="auth-logo">⚖️</div>
-      <p class="eyebrow">SEVENED ACADEMY</p>
-      <h1 id="authTitle">Xush kelibsiz!</h1>
-      <p class="muted">Shaxsiy kabinetingizga kiring.</p>
-
-      <form id="authForm">
-        <label for="authEmail">Elektron pochta</label>
-        <input id="authEmail" type="email"
-               placeholder="email@example.com" required>
-
-        <label for="authPassword">Parol</label>
-        <input id="authPassword" type="password"
-               placeholder="Kamida 8 ta belgi"
-               minlength="8" required>
-
-        <button id="authSubmit" class="primary-button auth-submit"
-                type="submit">Tizimga kirish</button>
-      </form>
-
-      <p id="authMessage" class="auth-message" aria-live="polite"></p>
-
-      <button id="authSwitch" class="auth-switch" type="button">
+<!-- LOGIN VA RO‘YXATDAN O‘TISH -->
+<div class="auth-screen" id="authScreen">
+<div class="auth-card">
+<div class="auth-logo auth-logo-3d" aria-label="SEVENED">S</div>
+<p class="eyebrow">SEVENED ACADEMY</p>
+<h1 id="authTitle">Xush kelibsiz!</h1>
+<p class="muted">Shaxsiy kabinetingizga kiring.</p>
+<form id="authForm">
+<label for="authEmail">Elektron pochta</label>
+<input id="authEmail" placeholder="email@example.com" required="" type="email"/>
+<label for="authPassword">Parol</label>
+<input id="authPassword" minlength="8" placeholder="Kamida 8 ta belgi" required="" type="password"/>
+<button class="primary-button auth-submit" id="authSubmit" type="submit">Tizimga kirish</button>
+</form>
+<p aria-live="polite" class="auth-message" id="authMessage"></p>
+<button class="auth-switch" id="authSwitch" type="button">
         Akkauntingiz yo‘qmi? Ro‘yxatdan o‘ting
       </button>
-    </div>
-  </div>
-
-  <!-- ASOSIY ILOVA -->
-  <div class="app">
-
-    <aside class="sidebar">
-
-      <!-- SEVENED ACADEMY LAW — VARIANT 3 MONOGRAM EMBLEM -->
-      <div class="brand" aria-label="SEVENED ACADEMY LAW">
-
-        <div class="brand-emblem" aria-hidden="true">
-
-          <svg viewBox="0 0 180 170"
-               role="img"
-               aria-label="SEVENED Monogram Emblem">
-
-            <defs>
-              <linearGradient id="sevenedGold"
-                              x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fff0a8"/>
-                <stop offset="48%" stop-color="#f4c24e"/>
-                <stop offset="100%" stop-color="#c8891b"/>
-              </linearGradient>
-
-              <linearGradient id="monogramLight"
-                              x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#dce5f1"/>
-              </linearGradient>
-            </defs>
-
-            <!-- GEOMETRIK HEXAGON -->
-            <path
-              d="M90 7 L151 40 L151 111 L90 145 L29 111 L29 40 Z"
-              fill="none"
-              stroke="url(#sevenedGold)"
-              stroke-width="5"
-              stroke-linejoin="round"
-            />
-
-            <!-- GEOMETRIK S MONOGRAM -->
-            <path
-              d="M116 42 H70 L61 51 V61 L111 82 L119 91 L110 101 H63"
-              fill="none"
-              stroke="url(#monogramLight)"
-              stroke-width="13"
-              stroke-linecap="square"
-              stroke-linejoin="bevel"
-            />
-
-            <path
-              d="M69 57 L111 75 L119 83"
-              fill="none"
-              stroke="url(#sevenedGold)"
-              stroke-width="8"
-              stroke-linecap="square"
-              stroke-linejoin="bevel"
-            />
-
-            <path
-              d="M63 101 H110 L119 92"
-              fill="none"
-              stroke="url(#sevenedGold)"
-              stroke-width="8"
-              stroke-linecap="square"
-              stroke-linejoin="bevel"
-            />
-
-            <!-- UCHTA AKADEMIK USTUN -->
-            <path
-              d="M62 111 H118"
-              stroke="url(#sevenedGold)"
-              stroke-width="5"
-            />
-
-            <path
-              d="M72 114 V137 M90 114 V140 M108 114 V137"
-              stroke="url(#sevenedGold)"
-              stroke-width="7"
-              stroke-linecap="square"
-            />
-
-          </svg>
-        </div>
-
-        <div class="brand-wordmark">
-          <h2>SEVENED</h2>
-          <span>ACADEMY LAW</span>
-          <strong>Build Your Future.</strong>
-        </div>
-
-      </div>
-
-      <!-- ASOSIY MENYU -->
-      <div class="sidebar-label">ASOSIY MENYU</div>
-
-      <nav class="menu" aria-label="Asosiy menyu">
-
-        <a class="menu-item active" href="#dashboard">
-          <span class="nav-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="m3 10 9-7 9 7"/>
-              <path d="M5 9v11h14V9"/>
-              <path d="M9 20v-6h6v6"/>
-            </svg>
-          </span>
-          <span>Bosh sahifa</span>
-        </a>
-
-        <a class="menu-item" href="#tasks">
-          <span class="nav-icon">
-            <svg viewBox="0 0 24 24">
-              <rect x="4" y="4" width="16" height="16" rx="2"/>
-              <path d="M8 8h.01 M12 8h.01 M16 8h.01"/>
-              <path d="M8 12h.01 M12 12h.01 M16 12h.01"/>
-              <path d="M8 16h.01 M12 16h.01 M16 16h.01"/>
-            </svg>
-          </span>
-          <span>Uy vazifasi</span>
-        </a>
-
-        <a class="menu-item" href="#guides">
-          <span class="nav-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 7c-2-2-5-3-9-2v14c4-1 7 0 9 2"/>
-              <path d="M12 7c2-2 5-3 9-2v14c-4-1-7 0-9 2"/>
-              <path d="M12 7v14"/>
-            </svg>
-          </span>
-          <span>Qo‘llanmalar</span>
-        </a>
-
-        <a class="menu-item" href="#results">
-          <span class="nav-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M4 20V11 M10 20V5 M16 20V9 M22 20V3"/>
-              <path d="M2 20h20"/>
-            </svg>
-          </span>
-          <span>Natijalar</span>
-        </a>
-
-        <a class="menu-item" href="#calendar">
-          <span class="nav-icon">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="5" width="18" height="16" rx="2"/>
-              <path d="M16 3v4 M8 3v4 M3 10h18"/>
-              <path d="M8 14h.01 M12 14h.01 M16 14h.01"/>
-              <path d="M8 17h.01 M12 17h.01"/>
-            </svg>
-          </span>
-          <span>Kalendar</span>
-        </a>
-
-        <a class="menu-item" href="#purchases">
-          <span class="nav-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L23 8H6"/>
-              <circle cx="10" cy="21" r="1"/>
-              <circle cx="19" cy="21" r="1"/>
-            </svg>
-          </span>
-          <span>Mening xaridlarim</span>
-        </a>
-
-        <a class="menu-item" href="#news">
-          <span class="nav-icon">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="16" rx="2"/>
-              <path d="M7 8h5v5H7z"/>
-              <path d="M15 8h2 M15 11h2 M7 16h10"/>
-            </svg>
-          </span>
-          <span>Huquqiy yangiliklar</span>
-        </a>
-
-      </nav>
-
-      <!-- BOSHQA -->
-      <div class="sidebar-label">BOSHQA</div>
-
-      <nav class="menu" aria-label="Qo‘shimcha menyu">
-
-        <a class="menu-item" href="#settings">
-          <span class="nav-icon">
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="3"/>
-              <path d="M19.4 15a8 8 0 0 0 0-2l1.4-1.1-1.4-2.4-1.7.7a8 8 0 0 0-1.7-1L15.7 7h-2.8l-.3 2.2a8 8 0 0 0-1.7 1l-1.7-.7-1.4 2.4L9.2 13a8 8 0 0 0 0 2l-1.4 1.1 1.4 2.4 1.7-.7a8 8 0 0 0 1.7 1l.3 2.2h2.8l.3-2.2a8 8 0 0 0 1.7-1l1.7.7 1.4-2.4z"
-                    transform="translate(-1 -1) scale(1.08)"/>
-            </svg>
-          </span>
-          <span>Sozlamalar</span>
-        </a>
-
-        <a class="menu-item" href="#help">
-          <span class="nav-icon">
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M9.7 9a2.4 2.4 0 1 1 4.3 1.5c-.8 1-2 1.1-2 2.7"/>
-              <path d="M12 17h.01"/>
-            </svg>
-          </span>
-          <span>Yordam</span>
-        </a>
-
-      </nav>
-
-      <!-- CHAP PASTDAGI PROFIL -->
-      <button class="sidebar-bottom profile-trigger"
-              id="sidebarProfile"
-              type="button">
-
-        <span class="profile-avatar" data-user-initial>S</span>
-
-        <span class="profile-copy">
-          <strong id="sidebarProfileName">
+</div>
+</div>
+<!-- ASOSIY ILOVA -->
+<div class="app">
+<aside class="sidebar">
+<!-- SEVENED ACADEMY LAW — VARIANT 3 MONOGRAM EMBLEM -->
+<div aria-label="SEVENED ACADEMY LAW" class="brand">
+<div aria-hidden="true" class="brand-emblem">
+<svg aria-label="SEVENED Monogram Emblem" role="img" viewbox="0 0 180 170">
+<defs>
+<lineargradient id="sevenedGold" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#effaff"></stop>
+<stop offset="22%" stop-color="#8ed8ff"></stop>
+<stop offset="52%" stop-color="#2588de"></stop>
+<stop offset="78%" stop-color="#0d4e9e"></stop>
+<stop offset="100%" stop-color="#dceeff"></stop>
+</lineargradient>
+<lineargradient id="monogramLight" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#ffffff"></stop>
+<stop offset="42%" stop-color="#edf7ff"></stop>
+<stop offset="100%" stop-color="#8caac8"></stop>
+</lineargradient>
+</defs>
+<!-- GEOMETRIK HEXAGON -->
+<path d="M90 7 L151 40 L151 111 L90 145 L29 111 L29 40 Z" fill="none" stroke="url(#sevenedGold)" stroke-linejoin="round" stroke-width="5"></path>
+<!-- KO‘K METALL 3D QATLAM -->
+<path d="M116 42 H70 L61 51 V61 L111 82 L119 91 L110 101 H63" fill="none" stroke="#052b59" stroke-linecap="square" stroke-linejoin="bevel" stroke-width="22" transform="translate(2 5)"></path>
+<!-- GEOMETRIK S MONOGRAM -->
+<path d="M116 42 H70 L61 51 V61 L111 82 L119 91 L110 101 H63" fill="none" stroke="url(#monogramLight)" stroke-linecap="square" stroke-linejoin="bevel" stroke-width="13"></path>
+<path d="M69 57 L111 75 L119 83" fill="none" stroke="url(#sevenedGold)" stroke-linecap="square" stroke-linejoin="bevel" stroke-width="8"></path>
+<path d="M63 101 H110 L119 92" fill="none" stroke="url(#sevenedGold)" stroke-linecap="square" stroke-linejoin="bevel" stroke-width="8"></path>
+<!-- UCHTA AKADEMIK USTUN -->
+<path d="M62 111 H118" stroke="url(#sevenedGold)" stroke-width="5"></path>
+<path d="M72 114 V137 M90 114 V140 M108 114 V137" stroke="url(#sevenedGold)" stroke-linecap="square" stroke-width="7"></path>
+</svg>
+</div>
+<div class="brand-wordmark">
+<h2>SEVENED</h2>
+<span>ACADEMY LAW</span>
+<strong>Build Your Future.</strong>
+</div>
+</div>
+<!-- ASOSIY MENYU -->
+<div class="sidebar-label">ASOSIY MENYU</div>
+<nav aria-label="Asosiy menyu" class="menu">
+<a class="menu-item active" href="#dashboard">
+<span class="nav-icon"><img alt="" aria-hidden="true" class="nav-3d-icon" src="assets/icons3d/home.png"/></span>
+<span>Bosh sahifa</span>
+</a>
+<a class="menu-item" href="#tasks">
+<span class="nav-icon"><img alt="" aria-hidden="true" class="nav-3d-icon" src="assets/icons3d/document.png"/></span>
+<span>Uy vazifasi</span>
+</a>
+<a class="menu-item" href="#guides">
+<span class="nav-icon"><img alt="" aria-hidden="true" class="nav-3d-icon" src="assets/icons3d/book.png"/></span>
+<span>Qo‘llanmalar</span>
+</a>
+<a class="menu-item" href="#results">
+<span class="nav-icon"><img alt="" aria-hidden="true" class="nav-3d-icon" src="assets/icons3d/chart.png"/></span>
+<span>Natijalar</span>
+</a>
+<a class="menu-item" href="#calendar">
+<span class="nav-icon"><img alt="" aria-hidden="true" class="nav-3d-icon" src="assets/icons3d/calendar.png"/></span>
+<span>Kalendar</span>
+</a>
+<a class="menu-item" href="#store">
+<span class="nav-icon"><img alt="" aria-hidden="true" class="nav-3d-icon" src="assets/icons3d/cart.png"/></span>
+<span>Do‘kon</span>
+</a>
+<a class="menu-item" href="#purchases">
+<span class="nav-icon"><img alt="" aria-hidden="true" class="nav-3d-icon" src="assets/icons3d/inventory-box.svg"/></span>
+<span>Mening xaridlarim</span>
+</a>
+<a class="menu-item" href="#news">
+<span class="nav-icon"><img alt="" aria-hidden="true" class="nav-3d-icon" src="assets/icons3d/news.png"/></span>
+<span>Huquqiy yangiliklar</span>
+</a>
+</nav>
+<!-- BOSHQA -->
+<div class="sidebar-label">BOSHQA</div>
+<nav aria-label="Qo‘shimcha menyu" class="menu">
+<a class="menu-item" href="#settings">
+<span class="nav-icon"><img alt="" aria-hidden="true" class="nav-3d-icon" src="assets/icons3d/settings.png"/></span>
+<span>Sozlamalar</span>
+</a>
+<a class="menu-item" href="#help">
+<span class="nav-icon"><img alt="" aria-hidden="true" class="nav-3d-icon" src="assets/icons3d/info.png"/></span>
+<span>Yordam</span>
+</a>
+</nav>
+<!-- CHAP PASTDAGI PROFIL -->
+<button class="sidebar-bottom profile-trigger" id="sidebarProfile" type="button">
+<span class="profile-avatar" data-user-initial="">S</span>
+<span class="profile-copy">
+<strong id="sidebarProfileName">
             SEVENED foydalanuvchisi
           </strong>
-          <small>Shaxsiy profil</small>
-        </span>
-
-        <span class="profile-chevron">›</span>
-
-      </button>
-
-    </aside>
-
-    <!-- ASOSIY KONTENT -->
-    <main class="main-content">
-
-      <!-- YUQORI PANEL -->
-      <header class="top-header">
-
-        <!-- QIDIRUV -->
-        <div class="global-search-wrap">
-          <span class="search-symbol" aria-hidden="true">⌕</span>
-
-          <input
-            id="globalSearch"
-            class="global-search"
-            type="search"
-            placeholder="Yangiliklar, qonunlar, tashkilotlar bo‘yicha qidirish..."
-            aria-label="Sayt bo‘ylab qidirish"
-          >
-
-          <kbd>Ctrl + K</kbd>
-        </div>
-
-        <div class="header-actions">
-
-          <span class="date-label" id="todayDate" hidden></span>
-
-          <!-- YORUG‘ / QORONG‘I REJIM -->
-          <button
-            class="theme-switch"
-            id="themeToggle"
-            type="button"
-            aria-label="Rang rejimini almashtirish"
-            title="Yorug‘ / qorong‘i rejim"
-          >
-            <span class="theme-sun" aria-hidden="true">☀</span>
-            <span class="theme-moon" aria-hidden="true">☾</span>
-          </button>
-
-          <!-- BILDIRISHNOMALAR -->
-          <div class="notification-wrap">
-
-            <button
-              class="icon-circle notification-toggle"
-              id="notificationToggle"
-              type="button"
-              aria-label="Bildirishnomalar"
-              aria-expanded="false"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
-              </svg>
-
-              <i class="notification-dot" id="notificationDot"></i>
-            </button>
-
-            <div
-              class="notification-popover hidden"
-              id="notificationPopover"
-            >
-              <div class="notification-heading">
-                <strong>Bildirishnomalar</strong>
-                <button id="markNotificationsRead" type="button">
+<small>Shaxsiy profil</small>
+</span>
+<span class="profile-chevron">›</span>
+</button>
+</aside>
+<!-- ASOSIY KONTENT -->
+<main class="main-content">
+<!-- YUQORI PANEL -->
+<header class="top-header">
+<!-- QIDIRUV -->
+<div class="global-search-wrap">
+<span aria-hidden="true" class="search-symbol">⌕</span>
+<input aria-label="Sayt bo‘ylab qidirish" class="global-search" id="globalSearch" placeholder="Yangiliklar, qonunlar, tashkilotlar bo‘yicha qidirish..." type="search"/>
+<kbd>Ctrl + K</kbd>
+</div>
+<div class="header-actions">
+<span class="date-label" hidden="" id="todayDate"></span>
+<label aria-label="Tilni tanlash" class="language-picker">
+<select aria-label="Tilni tanlash" id="languageSelect">
+<option value="uz">🇺🇿 UZB</option>
+<option value="en">🇬🇧 ENG</option>
+<option value="ru">🇷🇺 RUS</option>
+<option value="tr">🇹🇷 TUR</option>
+</select>
+</label>
+<!-- YORUG‘ / QORONG‘I REJIM -->
+<button aria-label="Rang rejimini almashtirish" class="theme-switch" id="themeToggle" title="Yorug‘ / qorong‘i rejim" type="button">
+<span aria-hidden="true" class="theme-sun">☀</span>
+<span aria-hidden="true" class="theme-moon">☾</span>
+</button>
+<!-- BILDIRISHNOMALAR -->
+<div class="notification-wrap">
+<button aria-expanded="false" aria-label="Bildirishnomalar" class="icon-circle notification-toggle" id="notificationToggle" type="button">
+<img alt="" aria-hidden="true" class="notification-3d-icon" src="assets/icons3d/bell.png"/>
+<i class="notification-dot" id="notificationDot"></i>
+</button>
+<div class="notification-popover hidden" id="notificationPopover">
+<div class="notification-heading">
+<strong>Bildirishnomalar</strong>
+<button id="markNotificationsRead" type="button">
                   O‘qildi
                 </button>
-              </div>
-
-              <div class="notification-item">
-                <span class="notification-item-icon">⚖</span>
-                <div>
-                  <strong>Huquqiy yangiliklar</strong>
-                  <p>
+</div>
+<div class="notification-item">
+<span class="notification-item-icon"><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M12 3v18 M7 6h10 M5 6l-3 7h6z M19 6l-3 7h6z M8 21h8"></path></svg></span>
+<div>
+<strong>Huquqiy yangiliklar</strong>
+<p>
                     Yangi maqolalar va muhim o‘zgarishlarni
                     shu bo‘limdan kuzating.
                   </p>
-                  <small>SEVENED ACADEMY</small>
-                </div>
-              </div>
-
-              <div class="notification-item">
-                <span class="notification-item-icon">📚</span>
-                <div>
-                  <strong>Qo‘llanmalar</strong>
-                  <p>
+<small>SEVENED ACADEMY</small>
+</div>
+</div>
+<div class="notification-item">
+<span class="notification-item-icon"><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z M4 5.5v16.5"></path></svg></span>
+<div>
+<strong>Qo‘llanmalar</strong>
+<p>
                     Yangi o‘quv materiallari e’lon qilinganda
                     shu yerda ko‘rinadi.
                   </p>
-                  <small>SEVENED ACADEMY</small>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- ACCOUNT / PROFIL -->
-          <button
-            class="header-avatar profile-trigger"
-            id="headerProfile"
-            type="button"
-            aria-label="Profilni ochish"
-            data-user-initial
-          >S</button>
-
-        </div>
-      </header>
-
-      <!-- BOSH SAHIFA -->
-      <section id="dashboard" class="section">
-
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">UMUMIY KO‘RSATKICHLAR</p>
-            <h2>Bugungi holat</h2>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-
-          <article class="stat-card">
-            <div class="stat-icon blue">📚</div>
-            <p>Jami vazifalar</p>
-            <h2 id="totalTasks">0</h2>
-            <small>Barcha vazifalar</small>
-          </article>
-
-          <article class="stat-card">
-            <div class="stat-icon green">✅</div>
-            <p>Bajarildi</p>
-            <h2 id="completedTasks">0</h2>
-            <small>Yakunlangan vazifalar</small>
-          </article>
-
-          <article class="stat-card">
-            <div class="stat-icon orange">⏳</div>
-            <p>Qoldi</p>
-            <h2 id="remainingTasks">0</h2>
-            <small>Bajarilishi kerak</small>
-          </article>
-
-          <article class="stat-card">
-            <div class="stat-icon gold">⭐</div>
-            <p>Bajarilish darajasi</p>
-            <h2 id="progressPercent">0%</h2>
-
-            <div class="progress-track">
-              <div id="progressBar" class="progress-fill"></div>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- VAZIFALAR -->
-      <section id="tasks" class="section">
-
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">KUNLIK REJA</p>
-            <h2>Vazifalarim</h2>
-          </div>
-
-          <button class="primary-button" id="addTaskButton">
+<small>SEVENED ACADEMY</small>
+</div>
+</div>
+</div>
+</div>
+<!-- ACCOUNT / PROFIL -->
+<button aria-label="Profilni ochish" class="header-avatar profile-trigger" data-user-initial="" id="headerProfile" type="button">S</button>
+</div>
+</header>
+<!-- BOSH SAHIFA — SEVENED ACADEMY LAW 2.0 -->
+<section class="section dashboard-home" id="dashboard">
+<section aria-labelledby="welcomeTitle" class="welcome-banner">
+<div class="welcome-copy">
+<p class="welcome-kicker">SEVENED ACADEMY LAW</p>
+<h1 id="welcomeTitle">Assalomu alaykum! <span id="welcomeName">👋</span></h1>
+<p>Bugun bilimlaringizni yanada oshirish vaqti.</p>
+<div class="welcome-actions">
+<a class="welcome-primary" href="#tasks"><span aria-hidden="true"><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M8 5l11 7-11 7z"></path></svg></span> Vazifalarni ko‘rish</a>
+<a class="welcome-secondary" href="#guides"><span aria-hidden="true"><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M5 4h14v16H5z M8 8h8 M8 12h8 M8 16h5"></path></svg></span> Qo‘llanmalar</a>
+</div>
+</div>
+<div aria-hidden="true" class="welcome-art">
+<div class="welcome-glow"></div>
+<div class="law-pillars">§</div>
+<img alt="" class="hero-scales-3d" src="assets/icons3d/scales.png"/>
+</div>
+</section>
+<div aria-label="O‘quv ko‘rsatkichlari" class="home-stat-grid">
+<article class="home-stat-card">
+<span class="home-stat-icon blue"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/document.png"/></span>
+<div><strong id="totalTasks">0</strong><span>Jami vazifalar</span></div>
+</article>
+<article class="home-stat-card">
+<span class="home-stat-icon green"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/chart.png"/></span>
+<div><strong id="completedTasks">0</strong><span>Bajarilgan</span></div>
+</article>
+<article class="home-stat-card">
+<span class="home-stat-icon amber"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/calendar.png"/></span>
+<div><strong id="remainingTasks">0</strong><span>Kutilayotgan</span></div>
+</article>
+<article class="home-stat-card home-stat-progress">
+<span class="home-stat-icon blue"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/chart.png"/></span>
+<div class="home-stat-progress-copy"><strong id="progressPercent">0%</strong><span>Bajarilish darajasi</span></div>
+<div class="home-ring" id="homeProgressRing" style="--progress:0%"><span id="homeProgressLabel">0%</span></div>
+<div class="progress-track home-progress-legacy"><div class="progress-fill" id="progressBar"></div></div>
+</article>
+</div>
+<div class="home-learning-grid">
+<section class="home-panel home-tasks-panel">
+<div class="home-panel-heading">
+<h2><span class="heading-icon"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/document.png"/></span> Bugungi vazifalar</h2>
+<a href="#tasks">Barchasini ko‘rish <span>→</span></a>
+</div>
+<div class="home-task-preview" id="homeTaskPreview">
+<div class="home-empty-state">Vazifalaringiz shu yerda ko‘rinadi.</div>
+</div>
+</section>
+<div class="home-side-stack">
+<section class="home-panel continue-panel">
+<div class="home-panel-heading"><h2><span class="heading-icon"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/book.png"/></span> O‘qishni davom ettirish</h2></div>
+<div class="home-guide-preview" id="homeGuidePreview">
+<div class="guide-preview-icon"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/book.png"/></div>
+<div><span>Oxirgi qo‘llanmalar</span><strong>Qo‘llanmalarni ko‘rib chiqing</strong><a href="#guides">Barcha qo‘llanmalar →</a></div>
+<a aria-label="Qo‘llanmalarni ochish" class="continue-play" href="#guides"><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M8 5l11 7-11 7z"></path></svg></a>
+</div>
+</section>
+<section class="home-panel weekly-panel">
+<div class="home-panel-heading"><h2><span class="heading-icon"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/chart.png"/></span> O‘quv faolligi</h2><span class="home-period-label">Umumiy</span></div>
+<div class="weekly-summary"><strong id="homeWeeklyPercent">0%</strong><span>Vazifalar bajarilishi</span></div>
+<div aria-label="Haftalik faollik" class="weekly-bars">
+<span style="--bar:22%"><i>Du</i></span><span style="--bar:38%"><i>Se</i></span><span style="--bar:30%"><i>Ch</i></span><span style="--bar:52%"><i>Pa</i></span><span style="--bar:68%"><i>Ju</i></span><span style="--bar:82%"><i>Sha</i></span><span style="--bar:58%"><i>Ya</i></span>
+</div>
+</section>
+</div>
+</div>
+<div class="home-bottom-grid">
+<section class="home-panel home-news-panel">
+<div class="home-panel-heading"><h2><span class="heading-icon"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/news.png"/></span> So‘nggi huquqiy yangiliklar</h2><a href="#news">Barchasini ko‘rish <span>→</span></a></div>
+<a class="home-news-link" href="#news">
+<span class="home-news-thumb"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/scales.png"/></span>
+<span class="home-news-copy"><strong>Huquqiy yangiliklar bilan tanishing</strong><small>Qonunchilik, sud-huquq va xalqaro yangiliklar</small></span>
+<span class="home-news-arrow">›</span>
+</a>
+</section>
+<section class="home-panel quick-panel">
+<div class="home-panel-heading"><h2><span class="heading-icon"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/info.png"/></span> Tezkor havolalar</h2></div>
+<div class="quick-links">
+<a href="#tasks"><span class="quick-icon violet"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/chart.png"/></span><strong>Testlar</strong></a>
+<a href="#guides"><span class="quick-icon green"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/book.png"/></span><strong>Qo‘llanmalar</strong></a>
+<a href="#calendar"><span class="quick-icon blue"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/calendar.png"/></span><strong>Kalendar</strong></a>
+<a href="#store"><span class="quick-icon amber"><img alt="" aria-hidden="true" class="icon-3d" src="assets/icons3d/cart.png"/></span><strong>Xarid qilish</strong></a>
+</div>
+</section>
+</div>
+</section>
+<!-- VAZIFALAR -->
+<section class="section page-hidden" id="tasks" aria-hidden="true">
+<div class="section-heading">
+<div>
+<p class="eyebrow">KUNLIK REJA</p>
+<h2><img alt="" aria-hidden="true" class="section-title-3d-icon" src="assets/icons3d/document.png"/>Vazifalarim</h2>
+</div>
+<button class="primary-button" id="addTaskButton">
             ＋ Yangi vazifa
           </button>
-        </div>
-
-        <div class="task-layout">
-
-          <div class="panel task-panel">
-
-            <div class="panel-heading">
-              <div>
-                <h3>📋 Bugungi vazifalar</h3>
-                <p class="muted small">
+</div>
+<div class="task-layout">
+<div class="panel task-panel">
+<div class="panel-heading">
+<div>
+<h3>Bugungi vazifalar</h3>
+<p class="muted small">
                   Vazifalarni belgilang va rivojlanishingizni kuzating.
                 </p>
-              </div>
-
-              <span class="count-badge" id="taskCount">0 ta</span>
-            </div>
-
-            <form id="taskForm" class="task-form hidden">
-
-              <input
-                id="taskTitle"
-                type="text"
-                placeholder="Vazifa nomi..."
-                required
-              >
-
-              <select id="taskSubject">
-                <option value="Huquq">Huquq</option>
-                <option value="Ona tili">Ona tili</option>
-                <option value="Turk tili">Turk tili</option>
-                <option value="Umumiy">Umumiy</option>
-              </select>
-
-              <button class="primary-button" type="submit">
+</div>
+<span class="count-badge" id="taskCount">0 ta</span>
+</div>
+<form class="task-form hidden" id="taskForm">
+<input id="taskTitle" placeholder="Vazifa nomi..." required="" type="text"/>
+<select id="taskSubject">
+<option value="Huquq">Huquq</option>
+<option value="Ona tili">Ona tili</option>
+<option value="Turk tili">Turk tili</option>
+<option value="Umumiy">Umumiy</option>
+</select>
+<button class="primary-button" type="submit">
                 Saqlash
               </button>
-
-              <button class="secondary-button"
-                      id="cancelTask"
-                      type="button">
+<button class="secondary-button" id="cancelTask" type="button">
                 Bekor qilish
               </button>
-
-            </form>
-
-            <div id="taskList" class="task-list"></div>
-
-            <div id="emptyTasks" class="empty-state">
-              <div>📝</div>
-              <h3>Hozircha vazifalar yo‘q</h3>
-              <p>Yangi vazifa qo‘shish orqali rejangizni boshlang.</p>
-            </div>
-
-          </div>
-
-          <!-- TEZKOR AMALLAR -->
-          <aside class="panel quick-panel">
-
-            <p class="eyebrow">TEZKOR AMALLAR</p>
-            <h3>Bugun nimadan boshlaymiz?</h3>
-
-            <p class="muted small">
+</form>
+<div class="task-list" id="taskList"></div>
+<div class="task-archive-wrap"><details class="task-archive" id="taskArchiveDetails"><summary><span>Arxivlangan vazifalar</span><span class="count-badge" id="archivedTaskCount">0 ta</span></summary><div class="task-archive-list" id="taskArchiveList"></div></details></div>
+<div class="empty-state" id="emptyTasks">
+<div>📝</div>
+<h3>Hozircha vazifalar yo‘q</h3>
+<p>Yangi vazifa qo‘shish orqali rejangizni boshlang.</p>
+</div>
+</div>
+<!-- TEZKOR AMALLAR -->
+<aside class="panel quick-panel">
+<p class="eyebrow">TEZKOR AMALLAR</p>
+<h3>Bugun nimadan boshlaymiz?</h3>
+<p class="muted small">
               Kichik qadamlar katta natijalarga olib boradi.
             </p>
-
-            <button class="quick-action" id="quickAddTask">
+<button class="quick-action" id="quickAddTask">
               ＋ Vazifa qo‘shish <span>→</span>
-            </button>
-
-            <a class="quick-action" href="#guides">
+</button>
+<a class="quick-action" href="#guides">
               📚 Qo‘llanmalarni ochish <span>→</span>
-            </a>
-
-            <a class="quick-action" href="#results">
-              📊 Natijalarni ko‘rish <span>→</span>
-            </a>
-
-            <div class="quote-box">
-              <span>✦ KUN SHIORI</span>
-              <p>“Intizom motivatsiyadan ustun!”</p>
-            </div>
-
-          </aside>
-        </div>
-      </section>
-
-      <!-- QO‘LLANMALAR -->
-      <section id="guides" class="section">
-
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">BILIMLAR XAZINASI</p>
-            <h2>📚 Mening qo‘llanmalarim</h2>
-            <p class="muted">
+</a>
+<a class="quick-action" href="#results">
+              Natijalarni ko‘rish <span>→</span>
+</a>
+<div class="quote-box">
+<span>✦ KUN SHIORI</span>
+<p>“Intizom motivatsiyadan ustun!”</p>
+</div>
+</aside>
+</div>
+</section>
+<!-- QO‘LLANMALAR -->
+<section class="section page-hidden" id="guides" aria-hidden="true">
+<div class="section-heading">
+<div>
+<p class="eyebrow">BILIMLAR XAZINASI</p>
+<h2><img alt="" aria-hidden="true" class="section-title-3d-icon" src="assets/icons3d/book.png"/>Mening qo‘llanmalarim</h2>
+<p class="muted">
               Barcha bilim va huquqiy materiallaringiz bir joyda.
             </p>
-          </div>
-
-          <span class="count-badge" id="guideCount">0 ta</span>
-        </div>
-
-        <div class="guide-toolbar">
-
-          <input
-            id="guideSearch"
-            type="search"
-            placeholder="🔎 Qo‘llanma nomini qidirish..."
-          >
-
-          <button class="primary-button" id="createGuide">
-            ＋ Yangi qo‘llanma yaratish
-          </button>
-
-          <button class="secondary-button" id="uploadGuide">
-            📁 Fayl yuklash
-          </button>
-
-          <input
-            id="guideFile"
-            type="file"
-            accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
-            multiple
-            hidden
-          >
-
-        </div>
-
-        <!-- QO‘LLANMA KATEGORIYALARI -->
-        <div class="category-list" id="categoryList">
-
-          <button
-            class="category-btn selected"
-            data-category="Barchasi"
-          >Barchasi</button>
-
-          <button
-            class="category-btn"
-            data-category="Huquq"
-          >Huquq</button>
-
-          <button
-            class="category-btn"
-            data-category="Qonunchilik"
-          >Qonunchilik</button>
-
-          <button
-            class="category-btn"
-            data-category="Inson huquqlari"
-          >Inson huquqlari</button>
-
-          <button
-            class="category-btn"
-            data-category="Boshqa"
-          >Boshqa</button>
-
-        </div>
-
-        <!-- QO‘LLANMA TAHRIRLASH -->
-        <div id="guideEditor" class="panel guide-editor hidden">
-
-          <div class="panel-heading">
-            <h3 id="editorHeading">Yangi qo‘llanma</h3>
-
-            <button
-              class="icon-button"
-              id="closeEditor"
-              type="button"
-            >✕</button>
-          </div>
-
-          <form id="guideForm">
-
-            <label for="guideTitle">Qo‘llanma nomi</label>
-            <input
-              id="guideTitle"
-              type="text"
-              placeholder="Masalan: Konstitutsiya"
-              required
-            >
-
-            <label for="guideCategory">Kategoriya</label>
-            <select id="guideCategory">
-              <option>Huquq</option>
-              <option>Qonunchilik</option>
-              <option>Inson huquqlari</option>
-              <option>Boshqa</option>
-            </select>
-
-            <label for="guideContent">Qo‘llanma matni</label>
-            <textarea
-              id="guideContent"
-              rows="8"
-              placeholder="Bu yerga qo‘llanma matnini yozing..."
-            ></textarea>
-
-            <div class="form-actions">
-
-              <button class="primary-button" type="submit">
+</div>
+<span class="count-badge" id="guideCount">0 ta</span>
+</div>
+<div class="guide-toolbar guide-toolbar-primary">
+<div class="guide-toolbar-copy"><strong>O‘z qo‘llanmangizni yarating</strong><small>Matn yozing yoki PDF va hujjat faylini yuklang.</small></div>
+<input id="guideSearch" placeholder="🔎 Qo‘llanma nomini qidirish..." type="search"/>
+<div class="guide-toolbar-actions">
+<button class="primary-button" id="createGuide" type="button">＋ Yangi qo‘llanma yaratish</button>
+<button class="secondary-button" id="uploadGuide" type="button">📁 Fayl yuklash</button>
+</div>
+<input accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" hidden="" id="guideFile" multiple="" type="file"/>
+</div>
+<!-- QO‘LLANMA KATEGORIYALARI -->
+<div class="category-list" id="categoryList">
+<button class="category-btn selected" data-category="Barchasi">Barchasi</button>
+<button class="category-btn" data-category="Huquq">Huquq</button>
+<button class="category-btn" data-category="Qonunchilik">Qonunchilik</button>
+<button class="category-btn" data-category="Inson huquqlari">Inson huquqlari</button>
+<button class="category-btn" data-category="Boshqa">Boshqa</button>
+</div>
+<!-- QO‘LLANMA TAHRIRLASH -->
+<div class="panel guide-editor hidden" id="guideEditor">
+<div class="panel-heading">
+<h3 id="editorHeading">Yangi qo‘llanma</h3>
+<button class="icon-button" id="closeEditor" type="button">✕</button>
+</div>
+<form id="guideForm">
+<label for="guideTitle">Qo‘llanma nomi</label>
+<input id="guideTitle" placeholder="Masalan: Konstitutsiya" required="" type="text"/>
+<label for="guideCategory">Kategoriya</label>
+<select id="guideCategory">
+<option>Huquq</option>
+<option>Qonunchilik</option>
+<option>Inson huquqlari</option>
+<option>Boshqa</option>
+</select>
+<label for="guideContent">Qo‘llanma matni</label>
+<textarea id="guideContent" placeholder="Bu yerga qo‘llanma matnini yozing..." rows="8"></textarea>
+<div class="form-actions">
+<button class="primary-button" type="submit">
                 Saqlash
               </button>
-
-              <button
-                class="secondary-button"
-                id="cancelGuide"
-                type="button"
-              >
+<button class="secondary-button" id="cancelGuide" type="button">
                 Bekor qilish
               </button>
-
-            </div>
-          </form>
-        </div>
-
-        <div id="guideList" class="guide-grid"></div>
-
-        <div id="emptyGuides" class="empty-state">
-          <div>📚</div>
-          <h3>Qo‘llanmalar topilmadi</h3>
-          <p>Yangi qo‘llanma yarating yoki fayl yuklang.</p>
-        </div>
-
-      </section>
-
-      <!-- NATIJALAR -->
-      <section id="results" class="section">
-
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">RIVOJLANISH</p>
-            <h2>📊 Natijalar</h2>
-            <p class="muted">
+</div>
+</form>
+</div>
+<div class="guide-grid" id="guideList"></div>
+<div class="empty-state" id="emptyGuides">
+<div>📚</div>
+<h3>Qo‘llanmalar topilmadi</h3>
+<p>Yangi qo‘llanma yarating yoki fayl yuklang.</p>
+</div>
+</section>
+<!-- NATIJALAR -->
+<section class="section page-hidden" id="results" aria-hidden="true">
+<div class="section-heading">
+<div>
+<p class="eyebrow">RIVOJLANISH</p>
+<h2><img alt="" aria-hidden="true" class="section-title-3d-icon" src="assets/icons3d/chart.png"/>Natijalar</h2>
+<p class="muted">
               Vazifalaringiz bo‘yicha umumiy ko‘rsatkichlar.
             </p>
-          </div>
-        </div>
-
-        <div class="panel results-panel">
-
-          <div class="result-number">
-            <span class="muted">Bajarilgan vazifalar</span>
-            <strong id="resultCompleted">0</strong>
-          </div>
-
-          <div class="result-number">
-            <span class="muted">Bajarilmagan vazifalar</span>
-            <strong id="resultRemaining">0</strong>
-          </div>
-
-          <div class="result-number">
-            <span class="muted">Umumiy bajarilish</span>
-            <strong id="resultPercent">0%</strong>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- KALENDAR -->
-      <section id="calendar" class="section">
-
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">REJALASHTIRISH</p>
-            <h2>🗓️ Kalendar</h2>
-            <p class="muted">
+</div>
+</div>
+<div class="results-overview-grid">
+<div class="panel results-panel">
+<div class="result-number"><span class="muted">Bajarilgan vazifalar</span><strong id="resultCompleted">0</strong></div>
+<div class="result-number"><span class="muted">Bajarilmagan vazifalar</span><strong id="resultRemaining">0</strong></div>
+<div class="result-number"><span class="muted">Umumiy bajarilish</span><strong id="resultPercent">0%</strong></div>
+</div>
+<div class="panel results-weekly-panel">
+<div class="panel-heading"><div><p class="eyebrow">OXIRGI 7 KUN</p><h3>Haftalik faollik</h3></div><span class="results-trend-pill" id="weeklyTrend">Faollik</span></div>
+<div class="weekly-chart" id="weeklyResultsChart" role="img" aria-label="Oxirgi yetti kunlik vazifalar diagrammasi"></div>
+<div class="weekly-chart-legend"><span><i></i> Bajarilgan vazifalar</span><span><i></i> Jami vazifalar</span></div>
+</div>
+</div>
+<div class="results-subject-panel panel"><div class="panel-heading"><div><p class="eyebrow">FANLAR KESIMIDA</p><h3>Qaysi fandagi faolligingiz yuqori?</h3></div></div><div id="subjectResults" class="subject-results-list"></div></div>
+</section>
+<!-- KALENDAR -->
+<section class="section page-hidden" id="calendar" aria-hidden="true">
+<div class="section-heading">
+<div>
+<p class="eyebrow">REJALASHTIRISH</p>
+<h2><img alt="" aria-hidden="true" class="section-title-3d-icon" src="assets/icons3d/calendar.png"/>Kalendar</h2>
+<p class="muted">
               Muhim sanalar va muddatlar uchun joy.
             </p>
-          </div>
-        </div>
-
-        <div class="panel calendar-panel">
-
-          <div class="calendar-top">
-            <button class="icon-button" id="previousMonth">‹</button>
-            <h3 id="calendarTitle"></h3>
-            <button class="icon-button" id="nextMonth">›</button>
-          </div>
-
-          <div class="calendar-grid" id="calendarGrid"></div>
-
-        </div>
-      </section>
-
-      <!-- HUQUQIY YANGILIKLAR -->
-      <section
-        id="news"
-        class="section page-hidden"
-        aria-hidden="true"
-      >
-
-        <div class="news-title-row">
-
-          <div class="news-title-group">
-            <span class="news-title-icon" aria-hidden="true">▤</span>
-
-            <div>
-              <h1>Huquqiy yangiliklar</h1>
-              <p>
+</div>
+</div>
+<div class="exam-planner panel">
+<div class="exam-planner-copy"><span class="eyebrow">MUHIM SANA</span><h3>Imtihon sanasini belgilang</h3><p class="muted small">Sanani kiriting — qolgan kunlar avtomatik hisoblanadi.</p></div>
+<div class="exam-planner-controls"><label for="examDateInput">Imtihon sanasi</label><input id="examDateInput" type="date"/><button class="primary-button" id="saveExamDate" type="button">Saqlash</button></div>
+<div class="exam-countdown" id="examCountdown" aria-live="polite"><strong>—</strong><span>Imtihon sanasi belgilanmagan</span></div>
+</div>
+<div class="panel calendar-panel">
+<div class="calendar-top">
+<button class="icon-button" id="previousMonth">‹</button>
+<h3 id="calendarTitle"></h3>
+<button class="icon-button" id="nextMonth">›</button>
+</div>
+<div class="calendar-grid" id="calendarGrid"></div>
+</div>
+</section>
+<!-- HUQUQIY YANGILIKLAR -->
+<section aria-hidden="true" class="section page-hidden" id="news">
+<div class="news-title-row">
+<div class="news-title-group">
+<span aria-hidden="true" class="news-title-icon"><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M5 4h14v16H5z M8 8h8 M8 12h8 M8 16h5"></path></svg></span>
+<div>
+<h1>Huquqiy yangiliklar</h1>
+<p>
                 O‘zbekiston va dunyodagi dolzarb huquqiy yangiliklar,
                 qonunchilikdagi o‘zgarishlar va muhim voqealar.
               </p>
-            </div>
-          </div>
-
-          <a
-            class="sources-button"
-            href="https://lex.uz"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>▱</span> Manbalarimiz
+</div>
+</div>
+<a class="sources-button" href="https://lex.uz" rel="noopener noreferrer" target="_blank">
+<span><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M4 6h16v12H4z"></path></svg></span> Manbalarimiz
           </a>
-
-        </div>
-
-        <div class="news-layout">
-
-          <!-- MARKAZIY USTUN -->
-          <div class="news-main-column">
-
-            <!-- KATEGORIYALAR -->
-            <div
-              class="news-filters"
-              id="newsFilters"
-              aria-label="Yangilik kategoriyalari"
-            >
-
-              <button
-                class="category-btn selected"
-                data-news-category="Barchasi"
-              >
-                <span>▦</span> Barchasi
+</div>
+<div class="news-layout">
+<!-- MARKAZIY USTUN -->
+<div class="news-main-column">
+<!-- KATEGORIYALAR -->
+<div aria-label="Yangilik kategoriyalari" class="news-filters" id="newsFilters">
+<button class="category-btn selected" data-news-category="Barchasi">
+<span><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M4 4h16v16H4z M4 9h16 M9 4v16 M15 4v16"></path></svg></span> Barchasi
               </button>
-
-              <button
-                class="category-btn"
-                data-news-category="O‘zbekiston"
-              >
-                <span>🇺🇿</span> O‘zbekiston
+<button class="category-btn" data-news-category="O‘zbekiston">
+<span>🇺🇿</span> O‘zbekiston
               </button>
-
-              <button
-                class="category-btn"
-                data-news-category="Xalqaro"
-              >
-                <span>◎</span> Xalqaro
+<button class="category-btn" data-news-category="Xalqaro">
+<span><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"></path></svg></span> Xalqaro
               </button>
-
-              <button
-                class="category-btn"
-                data-news-category="Inson huquqlari"
-              >
-                <span>♧</span> Inson huquqlari
+<button class="category-btn" data-news-category="Inson huquqlari">
+<span>♧</span> Inson huquqlari
               </button>
-
-              <button
-                class="category-btn"
-                data-news-category="Sud-huquq"
-              >
-                <span>⚒</span> Sud-huquq
+<button class="category-btn" data-news-category="Sud-huquq">
+<span>⚒</span> Sud-huquq
               </button>
-
-              <button
-                class="category-btn"
-                data-news-category="Qonunchilik"
-              >
-                <span>▤</span> Qonunchilik
+<button class="category-btn" data-news-category="Qonunchilik">
+<span><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M5 4h14v16H5z M8 8h8 M8 12h8 M8 16h5"></path></svg></span> Qonunchilik
               </button>
-
-              <button
-                class="category-btn"
-                data-news-category="Tashkilotlar"
-              >
-                <span>◉</span> Tashkilotlar
+<button class="category-btn" data-news-category="Tashkilotlar">
+<span>◉</span> Tashkilotlar
               </button>
-
-            </div>
-
-            <!-- KATTA YANGILIK BANNERI -->
-            <article
-              class="news-feature"
-              data-news-category="O‘zbekiston"
-              data-news-search="o‘zbekiston yangi qonun loyihasi xalq muhokamasi raqamli huquqlar"
-            >
-
-              <div class="news-feature-image">
-                <img
-                  src="assets/news/hero-courthouse.jpg"
-                  alt="O‘zbekiston sud-huquq binosi va bayroq"
-                  loading="eager"
-                >
-
-                <span class="feature-dots">
-                  <i></i>
-                  <b></b>
-                  <i></i>
-                  <i></i>
-                </span>
-              </div>
-
-              <div class="news-feature-copy">
-
-                <div class="feature-meta">
-                  <span class="news-tag">O‘zbekiston</span>
-                  <span class="news-date">▦ 26-noyabr, 2026</span>
-                </div>
-
-                <h2>
+</div>
+<!-- KATTA YANGILIK BANNERI -->
+<article class="news-feature" data-news-category="O‘zbekiston" data-news-search="o‘zbekiston yangi qonun loyihasi xalq muhokamasi raqamli huquqlar">
+<div class="news-feature-image">
+<img alt="O‘zbekiston sud-huquq binosi va bayroq" loading="eager" src="assets/news/hero-courthouse.jpg"/>
+<span class="feature-dots">
+<i></i>
+<b></b>
+<i></i>
+<i></i>
+</span>
+</div>
+<div class="news-feature-copy">
+<div class="feature-meta">
+<span class="news-tag">O‘zbekiston</span>
+<span class="news-date"><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M4 4h16v16H4z M4 9h16 M9 4v16 M15 4v16"></path></svg> 26-noyabr, 2026</span>
+</div>
+<h2>
                   O‘zbekistonda yangi qonun loyihasi xalq
                   muhokamasiga qo‘yildi
                 </h2>
-
-                <p>
+<p>
                   Loyiha fuqarolarning raqamli huquqlari,
                   shaxsiy ma’lumotlar himoyasi va onlayn
                   xizmatlar xavfsizligini kuchaytirishni
                   nazarda tutadi.
                 </p>
-
-                <a
-                  class="read-more-button"
-                  href="https://lex.uz"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+<a class="read-more-button" href="https://lex.uz" rel="noopener noreferrer" target="_blank">
                   Batafsil o‘qish <span>→</span>
-                </a>
-
-                <span class="demo-note">
+</a>
+<span class="demo-note">
                   Dizayn uchun namuna kontent
                 </span>
-
-              </div>
-            </article>
-
-            <!-- SO‘NGGI YANGILIKLAR -->
-            <div class="news-section-heading">
-
-              <h2>So‘nggi yangiliklar</h2>
-
-              <div class="news-sort-controls">
-                <button type="button" class="news-sort-button">
-                  ▦ Sana bo‘yicha⌄
+</div>
+</article>
+<!-- SO‘NGGI YANGILIKLAR -->
+<div class="news-section-heading">
+<h2>So‘nggi yangiliklar</h2>
+<div class="news-sort-controls">
+<button class="news-sort-button" type="button">
+<svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M4 4h16v16H4z M4 9h16 M9 4v16 M15 4v16"></path></svg> Sana bo‘yicha⌄
                 </button>
-
-                <button type="button" class="news-sort-button">
-                  <span>ϟ</span> Eng dolzarb⌄
+<button class="news-sort-button" type="button">
+<span><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-13h-7z"></path></svg></span> Eng dolzarb⌄
                 </button>
-              </div>
-
-            </div>
-
-            <!-- RASMLI YANGILIK KARTOCHKALARI -->
-            <div class="news-card-grid" id="newsGrid">
-
-              <article
-                class="news-card"
-                data-news-category="Sud-huquq"
-                data-news-search="sudlar faoliyati raqamlashtirish yangi chora tadbirlar"
-              >
-
-                <a
-                  class="news-card-image"
-                  href="https://lex.uz"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    src="assets/news/news-scales.jpg"
-                    alt="Adolat tarozisi va huquqiy kitoblar"
-                    loading="lazy"
-                  >
-                </a>
-
-                <div class="news-card-body">
-
-                  <span class="news-tag tag-purple">Sud-huquq</span>
-
-                  <h3>
+</div>
+</div>
+<!-- RASMLI YANGILIK KARTOCHKALARI -->
+<div class="news-card-grid" id="newsGrid">
+<article class="news-card" data-news-category="Sud-huquq" data-news-search="sudlar faoliyati raqamlashtirish yangi chora tadbirlar">
+<a class="news-card-image" href="https://lex.uz" rel="noopener noreferrer" target="_blank">
+<img alt="Adolat tarozisi va huquqiy kitoblar" loading="lazy" src="assets/news/news-scales.jpg"/>
+</a>
+<div class="news-card-body">
+<span class="news-tag tag-purple">Sud-huquq</span>
+<h3>
                     Sudlar faoliyatini raqamlashtirish bo‘yicha
                     yangi chora-tadbirlar
                   </h3>
-
-                  <p>
+<p>
                     O‘zbekiston sud ishlarini yuritish jarayonini
                     yanada qulaylashtirish va onlayn xizmatlarni
                     kengaytirish masalalariga e’tibor qaratmoqda.
                   </p>
-
-                  <div class="news-card-footer">
-                    <span>▦ 25-noyabr, 2026</span>
-                    <a
-                      href="https://lex.uz"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Manbaga o‘tish"
-                    >→</a>
-                  </div>
-
-                </div>
-              </article>
-
-              <article
-                class="news-card"
-                data-news-category="Xalqaro"
-                data-news-search="bmt suniy intellekt inson huquqlari tavsiyalar"
-              >
-
-                <a
-                  class="news-card-image"
-                  href="https://www.un.org"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    src="assets/news/news-un.jpg"
-                    alt="Birlashgan Millatlar Tashkiloti binosi va bayroqlari"
-                    loading="lazy"
-                  >
-                </a>
-
-                <div class="news-card-body">
-
-                  <span class="news-tag tag-gold">Xalqaro</span>
-
-                  <h3>
+<div class="news-card-footer">
+<span><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M4 4h16v16H4z M4 9h16 M9 4v16 M15 4v16"></path></svg> 25-noyabr, 2026</span>
+<a aria-label="Manbaga o‘tish" href="https://lex.uz" rel="noopener noreferrer" target="_blank">→</a>
+</div>
+</div>
+</article>
+<article class="news-card" data-news-category="Xalqaro" data-news-search="bmt suniy intellekt inson huquqlari tavsiyalar">
+<a class="news-card-image" href="https://www.un.org" rel="noopener noreferrer" target="_blank">
+<img alt="Birlashgan Millatlar Tashkiloti binosi va bayroqlari" loading="lazy" src="assets/news/news-un.jpg"/>
+</a>
+<div class="news-card-body">
+<span class="news-tag tag-gold">Xalqaro</span>
+<h3>
                     BMT: sun’iy intellekt va inson huquqlari
                     bo‘yicha tavsiyalar
                   </h3>
-
-                  <p>
+<p>
                     Xalqaro tashkilotlar sun’iy intellektdan
                     foydalanishda inson huquqlarini himoya
                     qilishga alohida e’tibor qaratmoqda.
                   </p>
-
-                  <div class="news-card-footer">
-                    <span>▦ 24-noyabr, 2026</span>
-                    <a
-                      href="https://www.un.org"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Manbaga o‘tish"
-                    >→</a>
-                  </div>
-
-                </div>
-              </article>
-
-              <article
-                class="news-card"
-                data-news-category="Qonunchilik"
-                data-news-search="yangi qonun kichik biznes imtiyozlar"
-              >
-
-                <a
-                  class="news-card-image"
-                  href="https://lex.uz"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    src="assets/news/news-document.jpg"
-                    alt="Huquqiy hujjat imzolash jarayoni"
-                    loading="lazy"
-                  >
-                </a>
-
-                <div class="news-card-body">
-
-                  <span class="news-tag tag-gold">Qonunchilik</span>
-
-                  <h3>
+<div class="news-card-footer">
+<span><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M4 4h16v16H4z M4 9h16 M9 4v16 M15 4v16"></path></svg> 24-noyabr, 2026</span>
+<a aria-label="Manbaga o‘tish" href="https://www.un.org" rel="noopener noreferrer" target="_blank">→</a>
+</div>
+</div>
+</article>
+<article class="news-card" data-news-category="Qonunchilik" data-news-search="yangi qonun kichik biznes imtiyozlar">
+<a class="news-card-image" href="https://lex.uz" rel="noopener noreferrer" target="_blank">
+<img alt="Huquqiy hujjat imzolash jarayoni" loading="lazy" src="assets/news/news-document.jpg"/>
+</a>
+<div class="news-card-body">
+<span class="news-tag tag-gold">Qonunchilik</span>
+<h3>
                     Yangi qonun: kichik biznes uchun
                     imtiyozlar kengaytirilishi
                   </h3>
-
-                  <p>
+<p>
                     Qonun loyihasida tadbirkorlar va startaplar
                     uchun soliq hamda ma’muriy yengilliklar
                     nazarda tutilishi mumkin.
                   </p>
-
-                  <div class="news-card-footer">
-                    <span>▦ 23-noyabr, 2026</span>
-                    <a
-                      href="https://lex.uz"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Manbaga o‘tish"
-                    >→</a>
-                  </div>
-
-                </div>
-              </article>
-
-            </div>
-
-            <p id="newsNoResults" class="news-no-results hidden">
+<div class="news-card-footer">
+<span><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M4 4h16v16H4z M4 9h16 M9 4v16 M15 4v16"></path></svg> 23-noyabr, 2026</span>
+<a aria-label="Manbaga o‘tish" href="https://lex.uz" rel="noopener noreferrer" target="_blank">→</a>
+</div>
+</div>
+</article>
+</div>
+<p class="news-no-results hidden" id="newsNoResults">
               Bu qidiruv bo‘yicha yangilik topilmadi.
             </p>
-
-          </div>
-
-          <!-- O‘NG TOMON USTUNI -->
-          <aside class="news-side-column">
-
-            <!-- ENG SO‘NGGI YANGILIKLAR -->
-            <section class="side-news-panel latest-news-panel">
-
-              <h2>
-                <span>🔥</span> Eng so‘nggi yangiliklar
+</div>
+<!-- O‘NG TOMON USTUNI -->
+<aside class="news-side-column">
+<!-- ENG SO‘NGGI YANGILIKLAR -->
+<section class="side-news-panel latest-news-panel">
+<h2>
+<span>🔥</span> Eng so‘nggi yangiliklar
               </h2>
-
-              <a
-                class="latest-news-item"
-                href="https://lex.uz"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src="assets/news/news-gavel.jpg"
-                  alt="Sud bolg‘achasi"
-                  loading="lazy"
-                >
-
-                <span>
-                  <strong>
+<a class="latest-news-item" href="https://lex.uz" rel="noopener noreferrer" target="_blank">
+<img alt="Sud bolg‘achasi" loading="lazy" src="assets/news/news-gavel.jpg"/>
+<span>
+<strong>
                     Oliy sud sud amaliyotiga oid yangi izohlar berdi
                   </strong>
-                  <small>▦ 26-noyabr, 2026</small>
-                </span>
-
-                <b>›</b>
-              </a>
-
-              <a
-                class="latest-news-item"
-                href="https://www.ohchr.org"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src="assets/news/news-un.jpg"
-                  alt="BMT bayrog‘i"
-                  loading="lazy"
-                >
-
-                <span>
-                  <strong>
+<small><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M4 4h16v16H4z M4 9h16 M9 4v16 M15 4v16"></path></svg> 26-noyabr, 2026</small>
+</span>
+<b>›</b>
+</a>
+<a class="latest-news-item" href="https://www.ohchr.org" rel="noopener noreferrer" target="_blank">
+<img alt="BMT bayrog‘i" loading="lazy" src="assets/news/news-un.jpg"/>
+<span>
+<strong>
                     BMT Inson huquqlari bo‘yicha yangi hisobotini e’lon qildi
                   </strong>
-                  <small>▦ 25-noyabr, 2026</small>
-                </span>
-
-                <b>›</b>
-              </a>
-
-              <a
-                class="latest-news-item"
-                href="https://eur-lex.europa.eu"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src="assets/news/news-books.jpg"
-                  alt="Huquqiy kitoblar"
-                  loading="lazy"
-                >
-
-                <span>
-                  <strong>
+<small><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M4 4h16v16H4z M4 9h16 M9 4v16 M15 4v16"></path></svg> 25-noyabr, 2026</small>
+</span>
+<b>›</b>
+</a>
+<a class="latest-news-item" href="https://eur-lex.europa.eu" rel="noopener noreferrer" target="_blank">
+<img alt="Huquqiy kitoblar" loading="lazy" src="assets/news/news-books.jpg"/>
+<span>
+<strong>
                     Yevropa Ittifoqida sun’iy intellekt bo‘yicha yangi tartib
                   </strong>
-                  <small>▦ 24-noyabr, 2026</small>
-                </span>
-
-                <b>›</b>
-              </a>
-
-            </section>
-
-           <!-- TELEGRAM OBUNA PANELI -->
+<small><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M4 4h16v16H4z M4 9h16 M9 4v16 M15 4v16"></path></svg> 24-noyabr, 2026</small>
+</span>
+<b>›</b>
+</a>
+</section>
+<!-- TELEGRAM OBUNA PANELI -->
 <section class="telegram-news-panel">
-
-  <div class="telegram-panel-title">
-    <span>✈</span>
-    <h2>Huquqiy yangiliklardan xabardor bo‘ling</h2>
-  </div>
-
-  <p>
+<div class="telegram-panel-title">
+<span>✈</span>
+<h2>Huquqiy yangiliklardan xabardor bo‘ling</h2>
+</div>
+<p>
     Eng muhim yangiliklar va qonunchilikdagi
     o‘zgarishlarni birinchi bo‘lib oling.
   </p>
-
-  <a
-    href="https://t.me/+ov627XZGZ4piNDhi"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <span>➤</span>
+<a href="https://t.me/+ov627XZGZ4piNDhi" rel="noopener noreferrer" target="_blank">
+<span>➤</span>
     Telegramda obuna bo‘lish
   </a>
-
-  <span class="telegram-plane" aria-hidden="true">➤</span>
-
+<span aria-hidden="true" class="telegram-plane">➤</span>
 </section>
-
-            <!-- QONUNCHILIK O‘ZGARISHLARI -->
-            <section class="side-news-panel law-changes-panel">
-
-              <h2>
-                <span>⚖</span> Muhim qonunchilik o‘zgarishlari
+<!-- QONUNCHILIK O‘ZGARISHLARI -->
+<section class="side-news-panel law-changes-panel">
+<h2>
+<span><svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M12 3v18 M7 6h10 M5 6l-3 7h6z M19 6l-3 7h6z M8 21h8"></path></svg></span> Muhim qonunchilik o‘zgarishlari
               </h2>
-
-              <ol class="law-change-list">
-
-                <li>
-                  <span>
+<ol class="law-change-list">
+<li>
+<span>
                     Fuqarolik kodeksiga o‘zgartirishlar (loyiha)
                   </span>
-                  <b>Yangi</b>
-                </li>
-
-                <li>
-                  <span>
+<b>Yangi</b>
+</li>
+<li>
+<span>
                     Raqamli xizmatlar to‘g‘risidagi qonun (loyiha)
                   </span>
-                  <b>Muhokamada</b>
-                </li>
-
-                <li>
-                  <span>
+<b>Muhokamada</b>
+</li>
+<li>
+<span>
                     Mehnat kodeksi: yangi tahrir (tayyorlanmoqda)
                   </span>
-                  <b>Reja</b>
-                </li>
-
-              </ol>
-            </section>
-
-          </aside>
-        </div>
-
-        <p class="news-demo-footnote">
+<b>Reja</b>
+</li>
+</ol>
+</section>
+</aside>
+</div>
+<p class="news-demo-footnote">
           Eslatma: yangilik matnlari va sanalari hozircha dizayn namunasi.
           Nashrdan oldin rasmiy manbadan tekshiring.
         </p>
+</section>
+<!-- SEVENED DO‘KON — RAQAMLI MAHSULOTLAR -->
+<section class="section page-hidden" id="store" aria-hidden="true">
+  <div class="section-heading store-heading">
+    <div><p class="eyebrow">SEVENED MARKETPLACE</p><h2><img class="section-title-3d-icon" src="assets/icons3d/cart.png" alt="" aria-hidden="true"/> Do‘kon</h2><p class="muted">O‘quv qo‘llanmalar, PDF materiallar va raqamli mahsulotlar.</p></div>
+    <a class="secondary-button" href="#purchases">Mening xaridlarim →</a>
+  </div>
+  <section class="panel store-hero">
+    <div class="store-hero-mark"><img src="assets/brand/sevened-3d-blue-silver.svg" alt="SEVENED" aria-hidden="true"/><span>SEVENED</span><small>ACADEMY LAW</small></div>
+    <div><strong id="storeHeroTitle">Bilimingizga sarmoya kiriting</strong><p id="storeHeroText">Kerakli materialni tanlang, xavfsiz to‘lov qiling va xaridingizni profilingizda saqlang.</p></div>
+    <div class="store-hero-security"><span>♢</span> <b id="storeSecurityText">Xavfsiz xarid</b></div>
+  </section>
+  <section class="panel store-admin-panel hidden" id="storeAdminPanel">
+    <div class="store-panel-title"><div><h3 id="storeAdminTitle">♛ Do‘kon boshqaruvi</h3><p class="muted small" id="storeAdminDescription">Yangi raqamli mahsulot qo‘shing. Fayl maxfiy saqlanadi va faqat to‘lovdan keyin yuklab olinadi.</p></div><span class="store-admin-label">ADMIN</span></div>
+    <form id="storeProductForm" class="store-product-form">
+      <label><span id="storeProductTitleLabel">Mahsulot nomi</span><input id="storeProductTitle" maxlength="120" required placeholder="Masalan: Huquq asoslari — PDF qo‘llanma"/></label>
+      <label><span id="storeProductCategoryLabel">Kategoriya</span><select id="storeProductCategory"><option value="guide">Qo‘llanma</option><option value="course">Kurs materiali</option><option value="template">Shablon</option><option value="other">Boshqa</option></select></label>
+      <label><span id="storeProductPriceLabel">Narxi (so‘m)</span><input id="storeProductPrice" type="number" min="1000" max="20000000" step="500" required placeholder="25000"/></label>
+      <label class="store-form-wide"><span id="storeProductDescriptionLabel">Qisqacha tavsif</span><textarea id="storeProductDescription" maxlength="800" rows="2" placeholder="Mahsulot haqida qisqacha ma’lumot"></textarea></label>
+      <label class="store-form-wide"><span id="storeProductFileLabel">Raqamli fayl (PDF, DOCX, PPTX, XLSX yoki ZIP; 40 MB gacha)</span><input id="storeProductFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip" required/></label>
+      <div class="store-form-wide store-form-footer"><span id="storeAdminStatus" role="status" aria-live="polite"></span><button class="primary-button" id="storeProductSubmit" type="submit">+ Mahsulotni joylash</button></div>
+    </form>
+  </section>
+  <div class="store-toolbar">
+    <label class="store-search"><span>⌕</span><input id="storeSearch" type="search" placeholder="Mahsulot qidirish..." autocomplete="off"/></label>
+    <select id="storeCategoryFilter" aria-label="Mahsulot kategoriyasi"><option value="all">Barcha kategoriyalar</option><option value="guide">Qo‘llanmalar</option><option value="course">Kurs materiallari</option><option value="template">Shablonlar</option><option value="other">Boshqa</option></select>
+  </div>
+  <div class="store-products-grid" id="storeProductsGrid" aria-live="polite"><div class="panel store-empty">Do‘kon mahsulotlari yuklanmoqda...</div></div>
+  <p class="store-empty-state hidden" id="storeEmptyState">Hozircha do‘konda mahsulot yo‘q. Administrator yangi mahsulot joylagach, shu yerda ko‘rinadi.</p>
+  <p class="store-footnote">To‘lov faqat Payme server tomonidan tasdiqlangandan keyin buyurtma bajarilgan hisoblanadi. To‘lov sozlanmagan bo‘lsa, mahsulot ochilmaydi.</p>
+</section>
 
-      </section>
+<!-- MENING XARIDLARIM -->
+<section class="section page-hidden" id="purchases" aria-hidden="true">
+  <div class="section-heading">
+    <div><p class="eyebrow">YOUR LIBRARY</p><h2 id="purchaseTitle"><img class="section-title-3d-icon" src="assets/icons3d/inventory-box.svg" alt="" aria-hidden="true"/> Mening xaridlarim</h2><p class="muted" id="purchaseSubtitle">To‘lov tasdiqlangan mahsulotlar, buyurtmalar va yuklab olishlar.</p></div>
+    <a href="#store" class="secondary-button" id="purchaseGoStore">Do‘konga o‘tish →</a>
+  </div>
+  <div class="purchase-summary-grid">
+    <article class="panel purchase-summary-card"><span>♢</span><strong id="purchaseCount">0</strong><small id="purchaseSummaryTotal">Jami xaridlar</small></article>
+    <article class="panel purchase-summary-card"><span>✓</span><strong id="purchasePaidCount">0</strong><small id="purchaseSummaryPaid">To‘lov tasdiqlangan</small></article>
+    <article class="panel purchase-summary-card"><span>◷</span><strong id="purchasePendingCount">0</strong><small id="purchaseSummaryPending">Kutilayotgan buyurtmalar</small></article>
+  </div>
+  <div class="purchase-library-toolbar panel">
+    <div><strong>Shaxsiy kutubxonangiz</strong><small> Xarid qilingan materiallaringiz shu yerda saqlanadi.</small></div>
+    <div class="purchase-library-actions"><select id="purchaseStatusFilter" aria-label="Xarid holati"><option value="all">Barcha holatlar</option><option value="paid">To‘langan</option><option value="pending">Kutilmoqda</option><option value="failed">Bekor qilingan</option></select><button class="secondary-button" id="refreshPurchases" type="button">↻ Yangilash</button></div>
+  </div>
+  <div class="purchase-history-grid" id="purchaseHistoryGrid" aria-live="polite"><div class="panel purchase-empty">Xaridlar yuklanmoqda...</div></div>
+  <p class="purchase-history-status" id="purchaseHistoryStatus" role="status" aria-live="polite"></p>
+</section>
 
-      <!-- MENING XARIDLARIM -->
-      <section
-        id="purchases"
-        class="section page-hidden"
-        aria-hidden="true"
-      >
-
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">PREMIUM KUTUBXONA</p>
-            <h2>Mening xaridlarim</h2>
-            <p class="muted">
-              Sotib olingan qo‘llanmalar shu yerda saqlanadi.
-            </p>
-          </div>
-        </div>
-
-        <div class="panel purchase-empty">
-          <div class="purchase-icon">▣</div>
-          <h3>Hozircha xaridlar yo‘q</h3>
-
-          <p class="muted">
-            Premium qo‘llanmalarni sotib olish imkoniyati
-            to‘lov tizimlari xavfsiz integratsiya qilingach
-            ishga tushadi.
-          </p>
-
-          <span class="coming-soon">
-            TO‘LOV TIZIMI TAYYORLANMOQDA
-          </span>
-
-          <a class="secondary-button purchase-guides-link" href="#guides">
-            Qo‘llanmalarga qaytish
-          </a>
-        </div>
-
-      </section>
-
-      <!-- SOZLAMALAR -->
-      <section id="settings" class="section">
-
-        <div class="section-heading">
-          <h2>⚙️ Sozlamalar</h2>
-        </div>
-
-        <div class="panel settings-stack">
-
-          <div class="settings-row">
-            <div>
-              <h3>Ko‘rinish</h3>
-              <p class="muted small">
+<!-- SOZLAMALAR -->
+<section class="section page-hidden" id="settings" aria-hidden="true">
+<div class="section-heading">
+<h2><img alt="" aria-hidden="true" class="section-title-3d-icon" src="assets/icons3d/settings.png"/>Sozlamalar</h2>
+</div>
+<div class="panel settings-stack">
+<div class="settings-row">
+<div>
+<h3>Ko‘rinish</h3>
+<p class="muted small">
                 Yorug‘ yoki qorong‘i rejimni tanlang.
               </p>
-            </div>
-
-            <button
-              class="secondary-button"
-              id="settingsThemeToggle"
-              type="button"
-            >
+</div>
+<button class="secondary-button" id="settingsThemeToggle" type="button">
               Rang rejimini almashtirish
             </button>
-          </div>
-
-          <div class="settings-row">
-            <div>
-              <h3>Ma’lumotlarni boshqarish</h3>
-              <p class="muted small">
+</div>
+<div class="settings-row">
+<div><h3>Til</h3><p class="muted small">Ilova tilini tanlang: o‘zbek, ingliz, rus yoki turk.</p></div>
+<select id="settingsLanguageSelect" aria-label="Ilova tili"><option value="uz">O‘zbekcha</option><option value="en">English</option><option value="ru">Русский</option><option value="tr">Türkçe</option></select>
+</div>
+<div class="settings-row">
+<div><h3>Bildirishnomalar</h3><p class="muted small">Vazifa va imtihon eslatmalarini yoqish yoki o‘chirish.</p></div>
+<label class="settings-switch"><input id="notificationsToggle" type="checkbox"/><span>Yoqilgan</span></label>
+</div>
+<div class="settings-row">
+<div><h3>Ma’lumotlarni boshqarish</h3>
+<p class="muted small">
                 Vazifalar va qo‘llanmalar ma’lumotlarini
                 JSON fayl sifatida yuklab oling.
               </p>
-            </div>
-
-            <button
-              class="secondary-button"
-              id="exportData"
-              type="button"
-            >
+</div>
+<button class="secondary-button" id="exportData" type="button">
               Ma’lumotlarni yuklab olish
             </button>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- YORDAM -->
-      <section id="help" class="section">
-
-        <div class="section-heading">
-          <h2>❔ Yordam</h2>
-        </div>
-
-        <div class="panel">
-          <h3>SEVENED ACADEMY LAW</h3>
-
-          <p class="muted">
+</div>
+</div>
+</section>
+<!-- YORDAM -->
+<section class="section page-hidden" id="help" aria-hidden="true">
+<div class="section-heading">
+<h2><img alt="" aria-hidden="true" class="section-title-3d-icon" src="assets/icons3d/info.png"/>Yordam</h2>
+</div>
+<div class="panel">
+<h3>SEVENED ACADEMY LAW</h3>
+<p class="muted">
             Vazifalaringizni rejalashtiring, qo‘llanmalar yarating,
             huquqiy yangiliklarni kuzating va natijalaringizni ko‘ring.
           </p>
-
-          <div class="author-credit">
-            <span class="eyebrow">LOYIHA MUALLIFI</span>
-            <h3>Navshodbek Qodirberganov</h3>
-            <p class="muted small">SEVENED ACADEMY asoschisi</p>
-            <strong>Build Your Future.</strong>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- FOOTER -->
-      <footer class="footer">
-        <span>SEVENED ACADEMY LAW © 2026</span>
-        <span>Build Your Future ⚖️</span>
-      </footer>
-
-    </main>
-  </div>
-
-  <!-- SUPABASE -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js"></script>
-
+<div class="help-guide-grid">
+<article><span class="help-guide-icon">▣</span><h4>Vazifalar</h4><p>Yangi vazifa qo‘shing, fan tanlang va bajarilganini belgilang. 24 soat o‘tgach faol ro‘yxatdan arxivga o‘tadi.</p></article>
+<article><span class="help-guide-icon">▤</span><h4>Qo‘llanmalar</h4><p>Matnli qo‘llanma yarating yoki PDF va hujjat fayllarini yuklang.</p></article>
+<article><span class="help-guide-icon">◷</span><h4>Kalendar va imtihon</h4><p>Imtihon sanasini kiriting. Qolgan kunlar kalendar sahifasida ko‘rinadi.</p></article>
+<article><span class="help-guide-icon">♙</span><h4>SEVENED yordamchisi</h4><p>Yordamchi oynasini ochib, Vazifalar, Qo‘llanmalar, Natijalar va Yordam sahifalariga tez o‘ting.</p></article>
+<article><span class="help-guide-icon">⚙</span><h4>Hisob va xavfsizlik</h4><p>Akkaunt ma’lumotlarini himoya qiling. Parolingizni hech kimga bermang.</p></article>
+<article><span class="help-guide-icon">✉</span><h4>Yordam so‘rash</h4><p>Muammo yuz bersa, sahifa nomi va xato xabarini qayd etib, administratorga yuboring.</p></article>
+</div>
+<div class="author-credit">
+<span class="eyebrow">LOYIHA MUALLIFI</span>
+<h3>Navshodbek Qodirberganov</h3>
+<p class="muted small">SEVENED ACADEMY asoschisi</p>
+<strong>Build Your Future.</strong>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="footer">
+<span>SEVENED ACADEMY LAW © 2026</span>
+<span>Build Your Future <svg aria-hidden="true" class="ui-icon" focusable="false" viewbox="0 0 24 24"><path d="M12 3v18 M7 6h10 M5 6l-3 7h6z M19 6l-3 7h6z M8 21h8"></path></svg>️</span>
+</footer>
+</main>
+</div>
+<!-- SUZUVCHI SEVENED YORDAMCHISI: faqat yordam beradi, inventar alohida bo‘limda -->
+<div aria-label="SEVENED yordamchi" class="penguin-assistant" id="penguinAssistant">
+<div aria-label="SEVENED yordamchi" aria-modal="false" class="penguin-chat hidden" id="penguinChat" role="dialog">
+<div class="penguin-chat-head">
+<div><strong id="penguinChatTitle">SEVI — shaxsiy AI yordamchi</strong><small id="penguinChatSubtitle">SEVENED aqlli yordamchisi</small></div>
+<div class="assistant-head-actions">
+<button aria-label="Qahramonlarni boshqarish" id="assistantManageButton" type="button">Qahramon</button>
+<button aria-label="Yordamchini yashirish" id="assistantHideButton" type="button">Yashirish</button>
+<button aria-label="Chatni yopish" id="penguinChatClose" type="button">×</button>
+</div>
+</div>
+<section class="assistant-view" data-assistant-view="help" id="assistantHelpView">
+<p id="penguinChatIntro">Salom! Men SEVI — SEVENED’ning shaxsiy AI yordamchisiman. “Hey SEVI” deb chaqiring.</p>
+<div class="penguin-chat-actions">
+<button data-help-key="tasks" data-help-target="#tasks" type="button">Vazifalarim</button>
+<button data-help-key="guides" data-help-target="#guides" type="button">Qo‘llanmalar</button>
+<button data-help-key="results" data-help-target="#results" type="button">Natijalar</button>
+<button data-help-key="help" data-help-target="#help" type="button">Yordam</button>
+</div>
+<div aria-live="polite" aria-relevant="additions text" class="assistant-chat-messages" id="assistantChatMessages" role="log"></div>
+<p aria-live="polite" class="assistant-status" id="assistantStatus" role="status"></p>
+<div class="assistant-voice-panel" aria-label="Ovozli yordamchi boshqaruvi">
+<textarea id="assistantVoiceInput" rows="2" maxlength="1200" placeholder="Xabar yozing yoki “Hey SEVI” deb chaqiring…" aria-label="Xabar matni"></textarea>
+<div class="assistant-voice-actions">
+<button id="assistantHandsfreeButton" type="button" aria-pressed="false">SEVI chaqiruvini yoqish</button>
+<button id="assistantVoiceSend" type="button">Yuborish</button>
+<button id="assistantSpeakButton" type="button">🔊 Tinglash</button>
+<button id="assistantStopVoice" type="button" aria-label="Ovozni to‘xtatish">■</button>
+</div>
+<label class="assistant-voice-toggle"><input id="assistantVoiceReplyToggle" type="checkbox"/> Ovozli javoblar</label>
+<div class="assistant-voice-sliders">
+<label><span id="assistantVoiceVolumeText">Ovoz</span> <input id="assistantVoiceVolume" type="range" min="0" max="1" step="0.05" value="0.85"/></label>
+<label><span id="assistantVoiceRateText">Tezlik</span> <input id="assistantVoiceRate" type="range" min="0.75" max="1.25" step="0.05" value="1"/></label>
+</div>
+<p class="assistant-voice-note" id="assistantVoiceStatus" aria-live="polite">SEVI chaqiruvini bir marta yoqing. Keyin “Hey SEVI” yoki “SEVI” deb murojaat qiling. Brauzer mikrofon ishlatilayotganini o‘z indikatorida ko‘rsatadi; ayrim brauzerlarda ovoz tashqi xizmatda tanilishi mumkin.</p>
+</div>
+<small class="penguin-chat-note" id="penguinChatNote">SEVI: “Hey SEVI” deb chaqiring va savolingizni ayting. Matn orqali ham suhbatlashishingiz mumkin.</small>
+</section>
+<section class="assistant-view hidden" data-assistant-view="characters" id="assistantCharactersView" hidden>
+<button class="assistant-characters-back" id="assistantCharactersBack" type="button">← Yordamga qaytish</button>
+<p class="assistant-section-copy" id="assistantCharactersIntro">Qahramoningizni tanlang. Qulflangan qahramonlarni narxi bo‘yicha ochishingiz mumkin.</p>
+<div class="assistant-character-grid" id="assistantCharactersGrid"></div>
+<p aria-live="polite" class="assistant-status" id="assistantCharactersStatus" role="status"></p>
+</section>
+</div>
+<button aria-label="SEVENED yordamchini ochish" class="penguin-launcher" id="penguinLauncher" title="Yordamchini ochish" type="button">
+<img alt="SEVENED akademik pingvini" draggable="false" id="assistantAvatarImage" src="assets/penguin-assistant.png"/>
+<span aria-hidden="true" class="penguin-online-dot"></span>
+</button>
+<button aria-label="Yordamchini ko‘chirish" class="penguin-move-handle" id="penguinMoveHandle" title="Sudrab boshqa joyga ko‘chiring" type="button">⠿</button>
+</div>
+<button aria-label="Yordamchini qayta ochish" class="assistant-restore-tab" id="assistantRestoreTab" type="button" hidden>‹ <span>SEVENED</span></button>
+<div class="assistant-onboarding" id="assistantOnboarding" hidden>
+<div class="assistant-onboarding-backdrop"></div>
+<section class="assistant-onboarding-dialog" role="dialog" aria-modal="true" aria-labelledby="assistantOnboardingTitle">
+<div class="assistant-onboarding-kicker">SEVENED PERSONAL ASSISTANT</div>
+<h2 id="assistantOnboardingTitle">O‘zingizga yordamchi qahramon tanlang</h2>
+<p id="assistantOnboardingText">Birinchi tanlovingiz bepul. Keyinchalik boshqa qahramonga o‘tish uchun uni alohida ochishingiz mumkin.</p>
+<div class="assistant-onboarding-grid" id="assistantOnboardingGrid"></div>
+<p class="assistant-onboarding-foot" id="assistantOnboardingFoot">Tanlov profilingizga saqlanadi va qayta so‘ralmaydi.</p>
+<p class="assistant-onboarding-status" id="assistantOnboardingStatus" aria-live="polite" role="status"></p>
+</section>
+</div>
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
 </body>
 </html>
