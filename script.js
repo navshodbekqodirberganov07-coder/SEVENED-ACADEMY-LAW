@@ -667,6 +667,8 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   }
 
   if (event === "SIGNED_OUT") {
+    currentUserIsAdmin = false;
+currentUserIsVip = false;
     tasks = [];
     guides = [];
     renderTasks();
