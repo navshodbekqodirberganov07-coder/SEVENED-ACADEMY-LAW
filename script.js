@@ -2378,7 +2378,7 @@ let assistantChatHistory = [];
 let assistantChatSending = false;
 
 const assistantAnimalCatalog = [
-  { id: "penguin", image: "assets/animals/penguin-assistant.png"
+  { i{ id: "penguin", image: "assets/animals/penguin-assistant.png", price: 0 },
   { id: "panda", image: "assets/animals/panda.png", price: 1000 },
   { id: "eagle", image: "assets/animals/eagle.png", price: 1000 },
   { id: "cat", image: "assets/animals/cat.png", price: 1000 },
