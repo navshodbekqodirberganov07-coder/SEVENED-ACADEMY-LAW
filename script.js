@@ -27,6 +27,8 @@ let tasks = [];
 let archivedTasks = [];
 let guides = [];
 let currentUser = null;
+let currentUserIsAdmin = false;
+let currentUserIsVip = false;
 let selectedCategory = "Barchasi";
 let editingGuideId = null;
 let calendarDate = new Date();
@@ -248,7 +250,7 @@ function ensureProfileModal() {
             <input type="file" id="profileAvatarFile" accept="image/png,image/jpeg,image/webp" hidden />
           </div>
           <div class="profile-identity-main">
-            <div class="profile-name-line"><h3 id="profileDisplayName">SEVENED foydalanuvchisi</h3><span class="profile-verified-mark" id="profileVerifiedMark" title="Email holati">✓</span></div>
+            <div class="profile-name-line"><h3 id="profileDisplayName">SEVENED foydalanuvchisi</h3><span class="profile-vip-badge hidden" id="profileVipBadge">VIP ★</span><span class="profile-verified-mark" id="profileVerifiedMark" title="Email holati">✓</span></div>
             <p id="profileUsernameDisplay">@foydalanuvchi</p>
             <div class="profile-contact-line"><span class="profile-3d-symbol">✉</span><strong id="profileEmail">—</strong><em id="profileEmailStatus">Tekshirilmoqda</em></div>
             <div class="profile-contact-line"><span class="profile-3d-symbol">◷</span><span data-pi="memberSince">A’zolik sanasi</span><strong id="profileCreatedAt">—</strong></div>
@@ -502,7 +504,12 @@ function updateProfileModalContent() {
   set("profileVerificationBadge", verified ? "✓ " + profileLabel("verified") : "! " + profileLabel("unverified"));
   $("#profileVerificationBadge")?.classList.toggle("is-verified", verified);
   set("profileAccountState", "● " + profileLabel("activeAccount"));
-  const isAdmin = user.app_metadata?.role === "admin";
+  const isAdmin = currentUserIsAdmin;
+  const isVip = currentUserIsVip;
+  const vipBadge = $("#profileVipBadge");
+if (vipBadge) {
+  vipBadge.classList.toggle("hidden", !isVip);
+}
   set("profileRole", isAdmin ? profileLabel("administrator") : profileLabel("user"));
   set("profileMembershipRole", isAdmin ? profileLabel("administrator") : profileLabel("user"));
   set("profileMembershipType", isAdmin ? profileLabel("administrator") : profileLabel("standard"));
@@ -648,7 +655,8 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   updateAuthUI(session?.user || null);
 
   if (event === "SIGNED_IN") {
-    setTimeout(() => {
+    setTimeout(async () => {
+  await loadCurrentUserAccess(currentUser);
       loadTasks();
       loadGuides();
       loadAssistantState();
@@ -687,6 +695,9 @@ async function checkExistingSession() {
   }
 
   updateAuthUI(data.session?.user || null);
+  if (data.session?.user) {
+  await loadCurrentUserAccess(data.session.user);
+}
   examDateCloudLoadedFor = null;
   await renderExamCountdown();
 
@@ -2392,7 +2403,37 @@ let assistantStatusKind = "";
 // Admin status is read only from Supabase app_metadata (server-controlled JWT claim).
 // Never use user_metadata or a browser-editable email flag for privileged access.
 function isCurrentUserAdmin() {
-  return currentUser?.app_metadata?.role === "admin";
+  return currentUserIsAdmin;
+}
+async function loadCurrentUserAccess(user = currentUser) {
+  currentUserIsAdmin = false;
+  currentUserIsVip = false;
+
+  if (!user?.id) return;
+
+  const [adminResult, vipResult] = await Promise.all([
+    supabaseClient
+      .from("sevened_admins")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle(),
+
+    supabaseClient
+      .from("sevened_vip_users")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle()
+  ]);
+
+  if (!currentUser || currentUser.id !== user.id) return;
+
+  if (adminResult.error) console.error(adminResult.error);
+  if (vipResult.error) console.error(vipResult.error);
+
+  currentUserIsAdmin = !adminResult.error && Boolean(adminResult.data);
+  currentUserIsVip = !vipResult.error && Boolean(vipResult.data);
+
+  updateProfileModalContent();
 }
 
 function assistantText(key) {
